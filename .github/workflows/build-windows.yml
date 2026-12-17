@@ -1,0 +1,54 @@
+name: Build Windows
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Qt (avec Qt PDF)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          arch: win64_msvc2022_64
+          modules: qtpdf
+          cache: true
+
+      - name: Environnement MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Compiler
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+
+      - name: Préparer le dossier de l'application
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/ChaunyRegie | Out-Null
+          Copy-Item build/ChaunyRegie.exe dist/ChaunyRegie/
+          windeployqt --release --no-translations --compiler-runtime dist/ChaunyRegie/ChaunyRegie.exe
+          Copy-Item README.md dist/ChaunyRegie/LISEZ-MOI.md
+          Compress-Archive -Path dist/ChaunyRegie -DestinationPath ChaunyRegie-Windows.zip
+
+      - name: Publier l'artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChaunyRegie-Windows
+          path: dist/ChaunyRegie
+
+      - name: Créer une release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ChaunyRegie-Windows.zip

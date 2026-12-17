@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Régie Technique - Spectacle Chauny</title>
+    <style>
+        /* --- VARIABLES & BASE (STYLE SALLE DE SPECTACLE) --- */
+        :root {
+            --primary: #141414;       /* Noir profond (Fond régie) */
+            --secondary: #242424;     /* Gris foncé (Cartes) */
+            --tertiary: #2f2f2f;      /* Survol / Champs */
+            --accent: #e67e22;        /* Orange LEE (Action) */
+            --accent-hover: #d35400;
+            --text-main: #ecf0f1;     /* Blanc cassé */
+            --text-muted: #95a5a6;    /* Gris clair */
+            --success: #27ae60;
+            --error: #c0392b;
+            --info: #2980b9;
+            --pc1-color: #3498db;
+            --pc2-color: #9b59b6;
+            --rouleau-color: #f39c12;
+            --decoupe-color: #1abc9c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--primary);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- ÉCRAN DE CONNEXION OBLIGATOIRE --- */
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, #2c3e50 0%, #0d0d0d 85%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .login-box {
+            background-color: var(--secondary);
+            border: 1px solid #3a3a3a;
+            border-radius: 16px;
+            padding: 36px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .role-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #181818;
+            padding: 6px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+
+        .role-tab {
+            padding: 10px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 0.9rem;
+        }
+
+        .role-tab.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #181818;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 6px;
+        }
+
+        .login-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .login-error {
+            background: rgba(192, 57, 43, 0.2);
+            border: 1px solid var(--error);
+            color: #ff8a80;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .tech-info-box {
+            background: rgba(41, 128, 185, 0.15);
+            border: 1px solid rgba(41, 128, 185, 0.4);
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 0.88rem;
+            color: #bdc3c7;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        /* --- NAVIGATION PRO --- */
+        nav {
+            background-color: rgba(12, 12, 12, 0.92);
+            padding: 0.9rem 2rem;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav .logo {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.25s;
+            cursor: pointer;
+            padding: 6px 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .user-badge {
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .user-badge.admin {
+            background: rgba(230, 126, 34, 0.2);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .user-badge.tech {
+            background: rgba(41, 128, 185, 0.2);
+            color: #5dade2;
+            border: 1px solid #2980b9;
+        }
+
+        .db-status {
+            font-size: 0.78rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #222;
+            border: 1px solid #444;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        .status-dot.offline {
+            background: #f39c12;
+        }
+
+        .btn-logout {
+            background: #2c2c2c;
+            color: #ecf0f1;
+            border: 1px solid #444;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: var(--error);
+            border-color: var(--error);
+        }
+
+        /* --- HERO SECTION (ACCUEIL) --- */
+        .hero-section {
+            background: linear-gradient(135deg, #000000 0%, #2c3e50 100%);
+            min-height: 52vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, rgba(230, 126, 34, 0.22) 0%, rgba(0, 0, 0, 0) 70%);
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+            margin-bottom: 28px;
+            max-width: 620px;
+        }
+
+        .btn-main {
+            background-color: var(--accent);
+            color: white;
+            padding: 14px 34px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn-main:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.6);
+        }
+
+        /* --- DASHBOARD CARDS --- */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: -50px auto 50px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background-color: var(--secondary);
+            padding: 28px;
+            border-radius: 15px;
+            border: 1px solid #353535;
+            transition: transform 0.25s, border-color 0.25s, background-color 0.25s;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            background-color: #2c2c2c;
+        }
+
+        .card-icon { font-size: 2rem; margin-bottom: 12px; }
+        .card-title { font-size: 1.3rem; font-weight: bold; margin: 0 0 8px 0; }
+        .card-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+
+        /* --- CONTENEUR PRINCIPAL --- */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        /* --- FILTRES & BARRE ADMIN STOCK --- */
+        .filters {
+            background: var(--secondary);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            border: 1px solid #353535;
+        }
+
+        #searchBox {
+            flex-grow: 1;
+            min-width: 220px;
+            padding: 11px 14px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            background: #181818;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        #searchBox:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .filter-btn {
+            padding: 10px 16px;
+            border: 1px solid #444;
+            background: #2c2c2c;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.88rem;
+        }
+
+        .filter-btn:hover {
+            background: #3a3a3a;
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-admin-action {
+            padding: 10px 18px;
+            border: none;
+            background: var(--accent);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-admin-action:hover {
+            background: var(--accent-hover);
+        }
+
+        /* --- GRILLE GÉLATINES --- */
+        .gel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .gel-card {
+            background: var(--secondary);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #383838;
+            transition: transform 0.2s, border-color 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .gel-card.has-stock {
+            border-color: rgba(39, 174, 96, 0.55);
+        }
+
+        .gel-card.admin-clickable {
+            cursor: pointer;
+        }
+
+        .gel-card.admin-clickable:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .color-swatch {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            margin: 0 auto 10px auto;
+            border: 3px solid #555;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .gel-ref {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .gel-name {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stock-status {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .in-stock {
+            background: rgba(39, 174, 96, 0.2);
+            color: #2ecc71;
+            border: 1px solid rgba(39, 174, 96, 0.5);
+        }
+
+        .out-of-stock {
+            background: rgba(192, 57, 43, 0.2);
+            color: #e74c3c;
+            border: 1px solid rgba(192, 57, 43, 0.45);
+        }
+
+        /* --- DÉTAIL FORMATS (GRILLE 2x2 : PC 1kW / PC 2kW / ROULEAU / DÉCOUPE) --- */
+        .pc-formats-box {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-top: 6px;
+            padding-top: 8px;
+            border-top: 1px solid #353535;
+        }
+
+        .pc-badge {
+            background: #1a1a1a;
+            border: 1px solid #383838;
+            border-radius: 6px;
+            padding: 5px 4px;
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pc-badge.pc1.has-qty {
+            border-color: rgba(52, 152, 219, 0.55);
+            background: rgba(52, 152, 219, 0.12);
+        }
+
+        .pc-badge.pc2.has-qty {
+            border-color: rgba(155, 89, 182, 0.55);
+            background: rgba(155, 89, 182, 0.12);
+        }
+
+        .pc-badge.rouleau.has-qty {
+            border-color: rgba(243, 156, 18, 0.6);
+            background: rgba(243, 156, 18, 0.14);
+        }
+
+        .pc-badge.decoupe.has-qty {
+            border-color: rgba(26, 188, 156, 0.6);
+            background: rgba(26, 188, 156, 0.14);
+        }
+
+        .pc-badge-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .pc-badge-val {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .pc-badge.pc1.has-qty .pc-badge-val {
+            color: #5dade2;
+        }
+
+        .pc-badge.pc2.has-qty .pc-badge-val {
+            color: #bb8fce;
+        }
+
+        .pc-badge.rouleau.has-qty .pc-badge-val {
+            color: #f5b041;
+        }
+
+        .pc-badge.decoupe.has-qty .pc-badge-val {
+            color: #48c9b0;
+        }
+
+        .total-pill {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 7px;
+            font-weight: 600;
+        }
+
+        .edit-hint {
+            margin-top: 8px;
+            font-size: 0.73rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- MODALE ADMIN (STOCK & PLANNING) --- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: var(--secondary);
+            border: 1px solid #444;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 560px;
+            padding: 26px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #383838;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: var(--accent);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: white;
+        }
+
+        .formats-editor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .format-box {
+            background: #1a1a1a;
+            border: 1px solid #3a3a3a;
+            border-radius: 10px;
+            padding: 12px 10px;
+        }
+
+        .format-box.pc1 {
+            border-top: 3px solid var(--pc1-color);
+        }
+
+        .format-box.pc2 {
+            border-top: 3px solid var(--pc2-color);
+        }
+
+        .format-box.rouleau {
+            border-top: 3px solid var(--rouleau-color);
+        }
+
+        .format-box.decoupe {
+            border-top: 3px solid var(--decoupe-color);
+        }
+
+        .format-box-title {
+            font-size: 0.84rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .qty-stepper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 34px;
+            height: 36px;
+            border-radius: 7px;
+            border: 1px solid #444;
+            background: #2b2b2b;
+            color: white;
+            font-size: 1.15rem;
+            font-weight: bold;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .qty-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .qty-input {
+            width: 100%;
+            min-width: 42px;
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 6px 4px;
+            border-radius: 7px;
+            border: 1px solid #444;
+            background: #121212;
+            color: white;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cancel {
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-save {
+            padding: 10px 22px;
+            border-radius: 8px;
+            border: none;
+            background: var(--success);
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .btn-save:hover {
+            background: #219653;
+        }
+
+        .btn-delete {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: none;
+            background: var(--error);
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            margin-right: auto;
+        }
+
+        .btn-delete:hover {
+            background: #a93226;
+        }
+
+        /* --- CALENDRIER (PLANNING) --- */
+        .month-container {
+            margin-bottom: 40px;
+            background: var(--secondary);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #383838;
+        }
+
+        .month-title {
+            color: var(--accent);
+            text-transform: capitalize;
+            margin-top: 0;
+            border-bottom: 1px solid #3a3a3a;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .day-name {
+            text-align: center;
+            font-weight: bold;
+            color: var(--text-muted);
+            padding-bottom: 8px;
+            border-bottom: 1px solid #3a3a3a;
+            font-size: 0.85rem;
+        }
+
+        .calendar-day {
+            background-color: #1c1c1c;
+            min-height: 110px;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #2e2e2e;
+            position: relative;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .calendar-day.admin-day {
+            cursor: pointer;
+        }
+
+        .calendar-day.admin-day:hover {
+            background-color: #272727;
+            border-color: var(--accent);
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+            border: none;
+            cursor: default;
+        }
+
+        .day-number {
+            font-weight: bold;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+        }
+
+        .add-day-plus {
+            opacity: 0;
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1rem;
+            transition: opacity 0.2s;
+        }
+
+        .calendar-day.admin-day:hover .add-day-plus {
+            opacity: 1;
+        }
+
+        .calendar-day.today {
+            border: 1px solid var(--accent);
+            background: rgba(230, 126, 34, 0.12);
+        }
+
+        .calendar-day.today .day-number {
+            color: var(--accent);
+        }
+
+        .event-chip {
+            display: block;
+            padding: 4px 7px;
+            margin-top: 4px;
+            border-radius: 4px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: white;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .event-chip.admin-evt {
+            cursor: pointer;
+        }
+
+        .event-chip.admin-evt:hover {
+            filter: brightness(1.15);
+            outline: 1px solid #fff;
+        }
+
+        .type-spectacle { background-color: var(--accent); }
+        .type-maintenance { background-color: #c0392b; }
+        .type-location { background-color: #2980b9; }
+        .type-residence { background-color: #27ae60; }
+        .type-scolaire { background-color: #d4ac0d; color: #111; }
+
+        .legend {
+            display: flex;
+            gap: 16px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #222;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--success);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid #282828;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .calendar-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .day-name {
+                display: none;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .formats-editor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- 1. PORTAIL DE CONNEXION (OBLIGATOIRE AVANT D'ENTRER SUR LE SITE)       -->
+    <!-- ===================================================================== -->
+    <div id="login-screen">
+        <div class="login-box">
+            <div class="login-logo">🎭 Spectacle Chauny</div>
+            <div class="login-subtitle">Accès Intranet Régie Technique</div>
+
+            <div class="role-tabs">
+                <button type="button" class="role-tab active" id="tab-admin" onclick="switchLoginTab('admin')">Administrateur</button>
+                <button type="button" class="role-tab" id="tab-tech" onclick="switchLoginTab('tech')">Technicien / Invité</button>
+            </div>
+
+            <div id="login-error" class="login-error hidden"></div>
+
+            <!-- Formulaire Connexion Admin -->
+            <form id="form-admin-login" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="admin-username">Identifiant</label>
+                    <input type="text" id="admin-username" class="form-control" placeholder="Identifiant" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Mot de passe</label>
+                    <input type="password" id="admin-password" class="form-control" placeholder="Mot de passe" required>
+                </div>
+                <button type="submit" class="login-btn">Connexion Administrateur</button>
+            </form>
+
+            <!-- Formulaire Connexion Technicien -->
+            <form id="form-tech-login" class="hidden" onsubmit="handleTechLogin(event)">
+                <div class="tech-info-box">
+                    <strong>Profil Consultation (Lecture seule) :</strong><br>
+                    Permet de consulter l'inventaire des gélatines LEE (formats PC 1 kW, PC 2 kW, Rouleau et Découpe) et le planning de la saison sans modifier les stocks.
+                </div>
+                <div class="form-group">
+                    <label for="tech-name">Prénom ou Poste (optionnel)</label>
+                    <input type="text" id="tech-name" class="form-control" placeholder="Ex : Régie Lumière">
+                </div>
+                <button type="submit" class="login-btn" style="background-color: #2980b9;">Entrer en mode Consultation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. APPLICATION PRINCIPALE (MASQUÉE TANT QUE NON CONNECTÉ)             -->
+    <!-- ===================================================================== -->
+    <div id="app-wrapper" class="hidden">
+
+        <!-- BARRE DE NAVIGATION -->
+        <nav>
+            <div class="logo" onclick="navigateTo('dashboard')">
+                <span>🎭</span> Spectacle Chauny / Régie
+            </div>
+            <ul>
+                <li><a id="nav-dashboard" class="active" onclick="navigateTo('dashboard')">Tableau de bord</a></li>
+                <li><a id="nav-stock" onclick="navigateTo('stock')">Stock Gélatines</a></li>
+                <li><a id="nav-planning" onclick="navigateTo('planning')">Planning Saison</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="db-status" id="db-status-badge" title="État de la synchronisation Firebase">
+                    <span class="status-dot" id="db-status-dot"></span>
+                    <span id="db-status-text">Connexion Firebase...</span>
+                </div>
+                <span class="user-badge" id="user-role-badge"></span>
+                <button class="btn-logout" onclick="logout()">Déconnexion</button>
+            </div>
+        </nav>
+
+        <!-- VUE 1 : TABLEAU DE BORD -->
+        <section id="view-dashboard">
+            <header class="hero-section">
+                <h1 class="hero-title">Gestion du Parc Lumière</h1>
+                <p class="hero-subtitle">Bienvenue sur l'intranet technique de la salle de spectacle de Chauny. Gérez vos consommables par format (PC 1 kW, PC 2 kW, Rouleau, Découpe) et préparez vos plans de feux.</p>
+                <button class="btn-main" onclick="navigateTo('stock')">Accéder au Stock Immédiatement</button>
+            </header>
+
+            <div class="dashboard-container">
+                <div class="grid-menu">
+                    <div class="menu-card" onclick="navigateTo('stock')">
+                        <div class="card-icon">🎨</div>
+                        <h3 class="card-title">Stock Gélatines</h3>
+                        <p class="card-desc">Inventaire complet des filtres LEE avec détail PC 1 kW, PC 2 kW, Rouleaux et Découpes.</p>
+                    </div>
+
+                    <div class="menu-card" style="opacity: 0.55; cursor: not-allowed;">
+                        <div class="card-icon">💡</div>
+                        <h3 class="card-title">Inventaire Lampes</h3>
+                        <p class="card-desc">Gestion des ampoules HMI, Tungstène et LEDs. (Module en construction)</p>
+                    </div>
+
+                    <div class="menu-card" onclick="navigateTo('planning')">
+                        <div class="card-icon">📅</div>
+                        <h3 class="card-title">Planning Salle</h3>
+                        <p class="card-desc">Disponibilité du plateau et calendrier des maintenances techniques (Saison 2026 / 2027).</p>
+                    </div>
+
+                    <div class="menu-card admin-only hidden" onclick="navigateTo('stock'); openAdminStockModal();">
+                        <div class="card-icon">⚙️</div>
+                        <h3 class="card-title">Menu Stock (Admin)</h3>
+                        <p class="card-desc">Modifier les quantités PC 1 kW, PC 2 kW, Rouleau, Découpe et la disponibilité dans Firebase.</p>
+                    </div>
+
+                    <div class="menu-card admin-only hidden" onclick="navigateTo('planning'); openAdminPlanningModal();">
+                        <div class="card-icon">🗓️</div>
+                        <h3 class="card-title">Ajouter un Événement (Admin)</h3>
+                        <p class="card-desc">Planifier un spectacle, une résidence, une location ou une maintenance sur le calendrier.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VUE 2 : STOCK GÉLATINES -->
+        <section id="view-stock" class="hidden">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Catalogue & Disponibilités LEE Filters</h1>
+                    <button class="btn-admin-action admin-only hidden" onclick="openAdminStockModal()">
+                        ⚙️ Gérer le Stock (Menu Admin)
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <input type="text" id="searchBox" onkeyup="renderGelatines()" placeholder="🔍 Rechercher une référence ou un nom (ex: 204, Blue, 106)...">
+                    <button class="filter-btn active" id="btn-all" onclick="setFilter('all')">Tout voir</button>
+                    <button class="filter-btn" id="btn-stock" onclick="setFilter('stock')">En Stock</button>
+                    <button class="filter-btn" id="btn-pc1" onclick="setFilter('pc1')">Format PC 1 kW</button>
+                    <button class="filter-btn" id="btn-pc2" onclick="setFilter('pc2')">Format PC 2 kW</button>
+                    <button class="filter-btn" id="btn-rouleau" onclick="setFilter('rouleau')">Format Rouleau</button>
+                    <button class="filter-btn" id="btn-decoupe" onclick="setFilter('decoupe')">Format Découpe</button>
+                </div>
+
+                <div id="count-display" style="margin-bottom: 14px; color: #95a5a6; font-weight: bold;"></div>
+                <div class="gel-grid" id="gel-list"></div>
+            </div>
+        </section>
+
+        <!-- VUE 3 : PLANNING SAISON -->
+        <section id="view-planning" class="hidden">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Planning Saison 2026 / 2027 (Sept. 2026 – Juil. 2027)</h1>
+                    <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+                        <div class="legend">
+                            <span><div class="dot type-spectacle"></div> Spectacle</span>
+                            <span><div class="dot type-scolaire"></div> Scolaire</span>
+                            <span><div class="dot type-residence"></div> Résidence</span>
+                            <span><div class="dot type-location"></div> Loc</span>
+                            <span><div class="dot type-maintenance"></div> Maint.</span>
+                        </div>
+                        <button class="btn-admin-action admin-only hidden" onclick="openAdminPlanningModal()">
+                            ➕ Ajouter un événement (Admin)
+                        </button>
+                    </div>
+                </div>
+                <p class="admin-only hidden" style="color: var(--text-muted); font-size: 0.88rem; margin-top: -10px; margin-bottom: 20px;">
+                    💡 Astuce Admin : Cliquez directement sur un jour du calendrier pour ajouter un événement, ou sur un événement existant pour le modifier/supprimer.
+                </p>
+                <div id="season-container"></div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Service Technique - Salle de Spectacle de Chauny<br>Outil de gestion interne v2.8 • Synchronisé Firebase</p>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MODALE ADMIN : GESTION DES QUANTITÉS (PC 1 / PC 2 / ROULEAU / DÉCOUPE) -->
+    <!-- ===================================================================== -->
+    <div id="admin-stock-modal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'admin-stock-modal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>⚙️ Gestion du Stock Gélatine</h2>
+                <button class="modal-close" onclick="closeModal('admin-stock-modal')">&times;</button>
+            </div>
+
+            <div class="form-group">
+                <label for="modal-gel-select">Sélectionner la gélatine LEE</label>
+                <select id="modal-gel-select" class="form-control" onchange="loadGelInModal(this.value)"></select>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 14px; background: #181818; padding: 12px; border-radius: 10px; margin-bottom: 16px;">
+                <div id="modal-swatch" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #555; flex-shrink: 0;"></div>
+                <div>
+                    <div id="modal-gel-title" style="font-weight: 800; font-size: 1.05rem;"></div>
+                    <div id="modal-gel-current-info" style="font-size: 0.82rem; color: var(--text-muted);"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="modal-stock-status">Statut de disponibilité</label>
+                <select id="modal-stock-status" class="form-control" onchange="handleStatusSelectChange()">
+                    <option value="true">✅ EN STOCK (Disponible)</option>
+                    <option value="false">❌ MANQUANT / RUPTURE</option>
+                </select>
+            </div>
+
+            <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 600;">
+                Quantités par format :
+            </label>
+            <div class="formats-editor-grid">
+                <div class="format-box pc1">
+                    <div class="format-box-title">
+                        <span style="color: #5dade2;">🔦 PC 1 kW</span>
+                    </div>
+                    <div class="qty-stepper">
+                        <button type="button" class="qty-btn" onclick="adjustModalQty('pc1', -1)">−</button>
+                        <input type="number" id="modal-qty-pc1" class="qty-input" min="0" value="1" oninput="handleQtyInputChange()">
+                        <button type="button" class="qty-btn" onclick="adjustModalQty('pc1', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="format-box pc2">
+                    <div class="format-box-title">
+                        <span style="color: #bb8fce;">🔦 PC 2 kW</span>
+                    </div>
+                    <div class="qty-stepper">
+                        <button type="button" class="qty-btn" onclick="adjustModalQty('pc2', -1)">−</button>
+                        <input type="number" id="modal-qty-pc2" class="qty-input" min="0" value="0" oninput="handleQtyInputChange()">
+                        <button type="button" class="qty-btn" onclick="adjustModalQty('pc2', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="format-box rouleau">
+                    <div class="format-box-title">
+                        <span style="color: #f5b041;">🎞️ Rouleau</span>
+                    </div>
+                    <div class="qty-stepper">
+                        <button type="button" class="qty-btn" onclick="adjustModalQty('rouleau', -1)">−</button>
+                        <input type="number" id="modal-qty-rouleau" class="qty-input" min="0" value="0" oninput="handleQtyInputChange()">
+                        <button type="button" class="qty-btn" onclick="adjustModalQty('rouleau', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="format-box decoupe">
+                    <div class="format-box-title">
+                        <span style="color: #48c9b0;">✂️ Découpe</span>
+                    </div>
+                    <div class="qty-stepper">
+                        <button type="button" class="qty-btn" onclick="adjustModalQty('decoupe', -1)">−</button>
+                        <input type="number" id="modal-qty-decoupe" class="qty-input" min="0" value="0" oninput="handleQtyInputChange()">
+                        <button type="button" class="qty-btn" onclick="adjustModalQty('decoupe', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #181818; padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span style="color: var(--text-muted);">Récapitulatif :</span>
+                <strong id="modal-total-display" style="color: var(--accent); font-size: 0.9rem;">1 PC 1kW • 0 PC 2kW • 0 Rouleau • 0 Découpe</strong>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeModal('admin-stock-modal')">Annuler</button>
+                <button type="button" class="btn-save" onclick="saveAdminStockChange()">💾 Enregistrer dans Firebase</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. MODALE ADMIN : AJOUT / MODIFICATION D'ÉVÉNEMENT AU PLANNING        -->
+    <!-- ===================================================================== -->
+    <div id="admin-planning-modal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'admin-planning-modal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="planning-modal-heading">🗓️ Ajouter un événement au planning</h2>
+                <button class="modal-close" onclick="closeModal('admin-planning-modal')">&times;</button>
+            </div>
+
+            <input type="hidden" id="modal-event-id" value="">
+
+            <div class="form-group">
+                <label for="modal-event-title">Nom de l'événement / Spectacle</label>
+                <input type="text" id="modal-event-title" class="form-control" placeholder="Ex : Concert Orchestre, Montage Lumière..." required>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="form-group">
+                    <label for="modal-event-date">Date de début</label>
+                    <input type="date" id="modal-event-date" class="form-control" min="2026-09-01" max="2027-07-31" required>
+                </div>
+                <div class="form-group" id="end-date-group">
+                    <label for="modal-event-end-date">Jusqu'au (optionnel)</label>
+                    <input type="date" id="modal-event-end-date" class="form-control" min="2026-09-01" max="2027-07-31">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="modal-event-type">Catégorie / Type d'accueil</label>
+                <select id="modal-event-type" class="form-control">
+                    <option value="spectacle">🟠 Spectacle</option>
+                    <option value="scolaire">🟡 Scolaire</option>
+                    <option value="residence">🟢 Résidence</option>
+                    <option value="location">🔵 Location</option>
+                    <option value="maintenance">🔴 Maintenance / Technique</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="btn-delete-event" class="btn-delete hidden" onclick="deletePlanningEvent()">🗑️ Supprimer</button>
+                <button type="button" class="btn-cancel" onclick="closeModal('admin-planning-modal')">Annuler</button>
+                <button type="button" class="btn-save" onclick="savePlanningEvent()">💾 Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SCRIPT APPLICATIF & CONNEXION FIREBASE FIRESTORE                   -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // =========================================================================
+        // CONFIGURATION FIREBASE (PROJET CHAUNY)
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyB0izOoy2AmV_X4i9H2ZnXOnRwhHCy9nNA",
+            authDomain: "chauny-f8726.firebaseapp.com",
+            projectId: "chauny-f8726",
+            storageBucket: "chauny-f8726.firebasestorage.app",
+            messagingSenderId: "430412160043",
+            appId: "1:430412160043:web:ffd8a8b733819d2ef11e6e"
+        };
+
+        // --- IDENTIFIANTS ADMINISTRATEUR ---
+        const ADMIN_CREDENTIALS = {
+            username: "ADMINCHAUNY",
+            password: "ADMIN"
+        };
+
+        // --- STOCK INITIAL PAR DÉFAUT ---
+        const initialStockRefs = [
+            "7", "8", "9", "17", "19", "21", "22", "26", "27", "35",
+            "46", "48", "53", "63", "75", "79", "85",
+            "100", "101", "102", "103", "104", "105", "106", "107", "108", "109",
+            "110", "111", "113", "115", "116", "117", "119", "120", "121", "122",
+            "124", "126", "127", "128", "132", "134", "135", "136", "137", "139",
+            "140", "141", "143", "147", "148", "151", "152", "153", "154", "156",
+            "157", "158", "161", "162", "164", "165", "166", "170", "174", "176",
+            "179", "180", "181", "183", "192", "193", "195", "197",
+            "200", "201", "202", "203", "204", "205", "206", "207", "219", "236",
+            "248", "249", "251", "281", "343",
+            "501", "502", "503", "603",
+            "704", "707", "708", "709", "711", "715", "716", "723", "729", "765", "776", "777"
+        ];
+
+        // --- BASE DE DONNÉES COMPLÈTE LEE FILTERS ---
+        const database = [
+            { ref: "002", nom: "Rose Pink", hex: "#FF9999" }, { ref: "003", nom: "Lavender Tint", hex: "#E6E6FA" },
+            { ref: "004", nom: "Med Bastard Amber", hex: "#FFCC99" }, { ref: "007", nom: "Pale Yellow", hex: "#FFFDD0" },
+            { ref: "008", nom: "Dark Salmon", hex: "#FF8C69" }, { ref: "009", nom: "Pale Amber Gold", hex: "#FFCC99" },
+            { ref: "010", nom: "Medium Yellow", hex: "#FFD700" }, { ref: "013", nom: "Straw Tint", hex: "#F5F5DC" },
+            { ref: "017", nom: "Surprise Peach", hex: "#FFDAB9" }, { ref: "019", nom: "Fire", hex: "#FF4500" },
+            { ref: "020", nom: "Medium Amber", hex: "#FFBF00" }, { ref: "021", nom: "Gold Amber", hex: "#FFBF00" },
+            { ref: "022", nom: "Dark Amber", hex: "#FF8C00" }, { ref: "024", nom: "Scarlet", hex: "#FF2400" },
+            { ref: "026", nom: "Bright Red", hex: "#FF0000" }, { ref: "027", nom: "Medium Red", hex: "#DC143C" },
+            { ref: "029", nom: "Plasa Red", hex: "#B22222" }, { ref: "035", nom: "Light Pink", hex: "#FFB6C1" },
+            { ref: "036", nom: "Medium Pink", hex: "#FF69B4" }, { ref: "046", nom: "Dark Magenta", hex: "#8B008B" },
+            { ref: "048", nom: "Rose Purple", hex: "#9932CC" }, { ref: "049", nom: "Medium Purple", hex: "#BA55D3" },
+            { ref: "052", nom: "Light Lavender", hex: "#E6E6FA" }, { ref: "053", nom: "Paler Lavender", hex: "#E6E6FA" },
+            { ref: "058", nom: "Lavender", hex: "#B57EDC" }, { ref: "061", nom: "Mist Blue", hex: "#ADD8E6" },
+            { ref: "063", nom: "Pale Blue", hex: "#AFEEEE" }, { ref: "068", nom: "Sky Blue", hex: "#87CEEB" },
+            { ref: "071", nom: "Tokyo Blue", hex: "#000080" }, { ref: "075", nom: "Evening Blue", hex: "#4169E1" },
+            { ref: "079", nom: "Just Blue", hex: "#1E90FF" }, { ref: "085", nom: "Deeper Blue", hex: "#0000CD" },
+            { ref: "088", nom: "Lime Green", hex: "#32CD32" }, { ref: "089", nom: "Moss Green", hex: "#ADFF2F" },
+            { ref: "090", nom: "Dark Yellow Green", hex: "#9ACD32" }, { ref: "100", nom: "Spring Yellow", hex: "#FFFF66" },
+            { ref: "101", nom: "Yellow", hex: "#FFFF00" }, { ref: "102", nom: "Light Amber", hex: "#FFD700" },
+            { ref: "103", nom: "Straw", hex: "#F0E68C" }, { ref: "104", nom: "Deep Amber", hex: "#FFA500" },
+            { ref: "105", nom: "Orange", hex: "#FF8000" }, { ref: "106", nom: "Primary Red", hex: "#FF0000" },
+            { ref: "107", nom: "Light Rose", hex: "#FF99CC" }, { ref: "108", nom: "English Rose", hex: "#FF6699" },
+            { ref: "109", nom: "Light Salmon", hex: "#FF9999" }, { ref: "110", nom: "Middle Rose", hex: "#FF66CC" },
+            { ref: "111", nom: "Dark Pink", hex: "#FF3399" }, { ref: "113", nom: "Magenta", hex: "#FF00FF" },
+            { ref: "115", nom: "Peacock Blue", hex: "#00CCCC" }, { ref: "116", nom: "Medium Blue-Green", hex: "#009999" },
+            { ref: "117", nom: "Steel Blue", hex: "#6699CC" }, { ref: "118", nom: "Light Blue", hex: "#ADD8E6" },
+            { ref: "119", nom: "Dark Blue", hex: "#00008B" }, { ref: "120", nom: "Deep Blue", hex: "#0000CC" },
+            { ref: "121", nom: "Lee Green", hex: "#00FF00" }, { ref: "122", nom: "Fern Green", hex: "#33CC33" },
+            { ref: "124", nom: "Dark Green", hex: "#006400" }, { ref: "126", nom: "Mauve", hex: "#CC99CC" },
+            { ref: "127", nom: "Smokey Pink", hex: "#FF9999" }, { ref: "128", nom: "Bright Pink", hex: "#FF00CC" },
+            { ref: "129", nom: "Heavy Frost", hex: "#F0F0F0" }, { ref: "130", nom: "Clear", hex: "#FFFFFF" },
+            { ref: "131", nom: "Marine Blue", hex: "#005F6A" }, { ref: "132", nom: "Medium Blue", hex: "#0066CC" },
+            { ref: "134", nom: "Golden Amber", hex: "#FFCC33" }, { ref: "135", nom: "Deep Golden Amber", hex: "#FF9900" },
+            { ref: "136", nom: "Pale Lavender", hex: "#E6E6FA" }, { ref: "137", nom: "Special Lavender", hex: "#CC99FF" },
+            { ref: "138", nom: "Pale Green", hex: "#98FB98" }, { ref: "139", nom: "Primary Green", hex: "#00FF00" },
+            { ref: "140", nom: "Summer Blue", hex: "#66CCFF" }, { ref: "141", nom: "Bright Blue", hex: "#00CCFF" },
+            { ref: "142", nom: "Pale Violet", hex: "#D8BFD8" }, { ref: "143", nom: "Pale Navy Blue", hex: "#333399" },
+            { ref: "144", nom: "No Color Blue", hex: "#B0C4DE" }, { ref: "147", nom: "Apricot", hex: "#FFCC99" },
+            { ref: "148", nom: "Bright Rose", hex: "#FF3366" }, { ref: "151", nom: "Gold Tint", hex: "#FFFACD" },
+            { ref: "152", nom: "Pale Gold", hex: "#FFE4B5" }, { ref: "153", nom: "Pale Salmon", hex: "#FFCCBB" },
+            { ref: "154", nom: "Pale Rose", hex: "#FFCCCC" }, { ref: "156", nom: "Chocolate", hex: "#8B4513" },
+            { ref: "157", nom: "Pink", hex: "#FFC0CB" }, { ref: "158", nom: "Deep Orange", hex: "#FF4500" },
+            { ref: "159", nom: "No Color Straw", hex: "#FAFAD2" }, { ref: "161", nom: "Slate Blue", hex: "#6699CC" },
+            { ref: "162", nom: "Bastard Amber", hex: "#FFCC99" }, { ref: "164", nom: "Flame Red", hex: "#FF3300" },
+            { ref: "165", nom: "Daylight Blue", hex: "#99CCFF" }, { ref: "166", nom: "Pale Red", hex: "#FF9999" },
+            { ref: "169", nom: "Lilac Tint", hex: "#E6E6FA" }, { ref: "170", nom: "Deep Lavender", hex: "#9966CC" },
+            { ref: "172", nom: "Lagoon Blue", hex: "#00CED1" }, { ref: "174", nom: "Dark Steel Blue", hex: "#336699" },
+            { ref: "176", nom: "Loving Amber", hex: "#FFCC66" }, { ref: "179", nom: "Chrome Orange", hex: "#FF6600" },
+            { ref: "180", nom: "Dark Lavender", hex: "#663399" }, { ref: "181", nom: "Congo Blue", hex: "#0000FF" },
+            { ref: "182", nom: "Light Red", hex: "#CD5C5C" }, { ref: "183", nom: "Moonlight Blue", hex: "#3333FF" },
+            { ref: "184", nom: "Cosmetic Peach", hex: "#FFDAB9" }, { ref: "186", nom: "Cosmetic Silver Rose", hex: "#C0C0C0" },
+            { ref: "187", nom: "Cosmetic Rouge", hex: "#CD5C5C" }, { ref: "188", nom: "Cosmetic Highlight", hex: "#FFF0F5" },
+            { ref: "189", nom: "Cosmetic Silver Moss", hex: "#8FBC8F" }, { ref: "190", nom: "Cosmetic Emerald", hex: "#50C878" },
+            { ref: "191", nom: "Cosmetic Aqua Blue", hex: "#00FFFF" }, { ref: "192", nom: "Flesh Pink", hex: "#FFCC99" },
+            { ref: "193", nom: "Rosy Amber", hex: "#CC6633" }, { ref: "194", nom: "Surprise Pink", hex: "#FF1493" },
+            { ref: "195", nom: "Zenith Blue", hex: "#0066FF" }, { ref: "196", nom: "True Blue", hex: "#0000CD" },
+            { ref: "197", nom: "Alice Blue", hex: "#6699FF" }, { ref: "198", nom: "Palace Blue", hex: "#4169E1" },
+            { ref: "199", nom: "Regal Blue", hex: "#00008B" }, { ref: "200", nom: "Double C.T. Blue", hex: "#6699FF" },
+            { ref: "201", nom: "Full C.T. Blue", hex: "#99CCFF" }, { ref: "202", nom: "Half C.T. Blue", hex: "#CCDDFF" },
+            { ref: "203", nom: "Quarter C.T. Blue", hex: "#E6EEFF" }, { ref: "204", nom: "Full C.T. Orange", hex: "#FF9933" },
+            { ref: "205", nom: "Half C.T. Orange", hex: "#FFCC99" }, { ref: "206", nom: "Quarter C.T. Orange", hex: "#FFE6CC" },
+            { ref: "207", nom: "Full C.T.O + .3ND", hex: "#CC6600" }, { ref: "208", nom: "Full C.T.O + .6ND", hex: "#994C00" },
+            { ref: "209", nom: "0.3 ND", hex: "#D3D3D3" }, { ref: "210", nom: "0.6 ND", hex: "#A9A9A9" },
+            { ref: "211", nom: "0.9 ND", hex: "#808080" }, { ref: "212", nom: "L.C.T. Yellow", hex: "#F5DEB3" },
+            { ref: "213", nom: "White Flame Green", hex: "#90EE90" }, { ref: "216", nom: "White Diffusion", hex: "#F0F0F0" },
+            { ref: "217", nom: "Blue Diffusion", hex: "#E6F0FF" }, { ref: "218", nom: "Eighth C.T. Blue", hex: "#F0F8FF" },
+            { ref: "219", nom: "Fluorescent Green", hex: "#99CC33" }, { ref: "223", nom: "Eighth C.T. Orange", hex: "#FFF8E7" },
+            { ref: "228", nom: "Brushed Silk", hex: "#F5F5F5" }, { ref: "230", nom: "Super Correction L.C.T.", hex: "#FFFFE0" },
+            { ref: "232", nom: "Super White Flame Green", hex: "#ADFF2F" }, { ref: "236", nom: "HMI to Tungsten", hex: "#FFCC33" },
+            { ref: "237", nom: "CID to Tungsten", hex: "#F4A460" }, { ref: "238", nom: "CSI to Tungsten", hex: "#D2691E" },
+            { ref: "241", nom: "Fluorescent 5700K", hex: "#ADD8E6" }, { ref: "242", nom: "Fluorescent 4300K", hex: "#E0FFFF" },
+            { ref: "243", nom: "Fluorescent 3600K", hex: "#F0E68C" }, { ref: "244", nom: "Plus Green", hex: "#98FB98" },
+            { ref: "245", nom: "Half Plus Green", hex: "#90EE90" }, { ref: "246", nom: "Quarter Plus Green", hex: "#98FB98" },
+            { ref: "247", nom: "Minus Green", hex: "#FFB6C1" }, { ref: "248", nom: "Half Minus Green", hex: "#FFCCFF" },
+            { ref: "249", nom: "Quarter Minus Green", hex: "#FFE6FF" }, { ref: "250", nom: "Half White Diffusion", hex: "#FAFAFA" },
+            { ref: "251", nom: "Quarter White Diffusion", hex: "#F5F5F5" }, { ref: "253", nom: "Hampshire Frost", hex: "#F8F8F8" },
+            { ref: "255", nom: "Hollywood Frost", hex: "#FCFCFC" }, { ref: "268", nom: "Nun's Knickers", hex: "#FFF0F5" },
+            { ref: "270", nom: "Lee Scrim", hex: "#D3D3D3" }, { ref: "271", nom: "Mirror Silver", hex: "#C0C0C0" },
+            { ref: "272", nom: "Soft Gold Reflector", hex: "#FFD700" }, { ref: "273", nom: "Soft Silver Reflector", hex: "#C0C0C0" },
+            { ref: "274", nom: "Mirror Gold", hex: "#DAA520" }, { ref: "275", nom: "Black Scrim", hex: "#000000" },
+            { ref: "278", nom: "Eighth Plus Green", hex: "#F0FFF0" }, { ref: "279", nom: "Eighth Minus Green", hex: "#FFF0F5" },
+            { ref: "281", nom: "Three Quarter C.T. Blue", hex: "#80B3FF" }, { ref: "285", nom: "Three Quarter C.T. Orange", hex: "#FFB366" },
+            { ref: "322", nom: "Soft Green", hex: "#90EE90" }, { ref: "323", nom: "Jade", hex: "#00A86B" },
+            { ref: "325", nom: "Mallard Green", hex: "#006400" }, { ref: "327", nom: "Forest Green", hex: "#228B22" },
+            { ref: "328", nom: "Follies Pink", hex: "#FF69B4" }, { ref: "341", nom: "Limpit Green", hex: "#98FB98" },
+            { ref: "343", nom: "Special Medium Lavender", hex: "#9966CC" }, { ref: "344", nom: "Violet", hex: "#EE82EE" },
+            { ref: "352", nom: "Glacier Blue", hex: "#E0FFFF" }, { ref: "353", nom: "Lighter Blue", hex: "#ADD8E6" },
+            { ref: "354", nom: "Special Steel Blue", hex: "#4682B4" }, { ref: "363", nom: "Special Medium Blue", hex: "#0000CD" },
+            { ref: "366", nom: "Cornflower", hex: "#6495ED" }, { ref: "400", nom: "Leelux", hex: "#FFFFFF" },
+            { ref: "410", nom: "Opal Frost", hex: "#F0F0F0" }, { ref: "430", nom: "Grid Cloth", hex: "#FFFFFF" },
+            { ref: "432", nom: "Light Grid Cloth", hex: "#F8F8F8" }, { ref: "434", nom: "Quarter Grid Cloth", hex: "#F0F0F0" },
+            { ref: "441", nom: "Full C.T. Straw", hex: "#FFD700" }, { ref: "442", nom: "Half C.T. Straw", hex: "#F0E68C" },
+            { ref: "443", nom: "Quarter C.T. Straw", hex: "#FAFAD2" }, { ref: "444", nom: "Eighth C.T. Straw", hex: "#FFFFE0" },
+            { ref: "450", nom: "Three Eighth White Diffusion", hex: "#F5F5F5" }, { ref: "460", nom: "Quiet Frost", hex: "#F0F0F0" },
+            { ref: "501", nom: "New Colour Blue", hex: "#6699FF" }, { ref: "502", nom: "Half New Colour Blue", hex: "#99CCFF" },
+            { ref: "503", nom: "Quarter New Colour Blue", hex: "#CCDDFF" }, { ref: "504", nom: "Waterfront Green", hex: "#00CED1" },
+            { ref: "505", nom: "Sally Green", hex: "#9ACD32" }, { ref: "506", nom: "Madge", hex: "#FF4500" },
+            { ref: "507", nom: "Madge 2", hex: "#FF6347" }, { ref: "508", nom: "Midnight Maya", hex: "#191970" },
+            { ref: "600", nom: "Arctic White", hex: "#F0F8FF" }, { ref: "601", nom: "Silver", hex: "#C0C0C0" },
+            { ref: "602", nom: "Platinum", hex: "#E5E4E2" }, { ref: "603", nom: "Moonlight White", hex: "#E0E0E0" },
+            { ref: "650", nom: "Industry Sodium", hex: "#FFD700" }, { ref: "651", nom: "HI Sodium", hex: "#FFA500" },
+            { ref: "652", nom: "Urban Sodium", hex: "#FF8C00" }, { ref: "653", nom: "LO Sodium", hex: "#FF4500" },
+            { ref: "700", nom: "Perfect Lavender", hex: "#E6E6FA" }, { ref: "701", nom: "Provence", hex: "#9370DB" },
+            { ref: "702", nom: "Special Pale Lavender", hex: "#E6E6FA" }, { ref: "704", nom: "Lily", hex: "#D8BFD8" },
+            { ref: "705", nom: "Lily Frost", hex: "#D8BFD8" }, { ref: "706", nom: "King Fals Lavender", hex: "#E6E6FA" },
+            { ref: "707", nom: "Ultimate Violet", hex: "#8A2BE2" }, { ref: "708", nom: "Cool Lavender", hex: "#9370DB" },
+            { ref: "709", nom: "Electric Lilac", hex: "#BA55D3" }, { ref: "710", nom: "Spir Special Blue", hex: "#4682B4" },
+            { ref: "711", nom: "Cold Blue", hex: "#4682B4" }, { ref: "712", nom: "Bedford Blue", hex: "#4169E1" },
+            { ref: "713", nom: "Winter Blue", hex: "#87CEEB" }, { ref: "714", nom: "Elysian Blue", hex: "#87CEEB" },
+            { ref: "715", nom: "Cabana Blue", hex: "#00CED1" }, { ref: "716", nom: "Mikkel Blue", hex: "#1E90FF" },
+            { ref: "717", nom: "Shanklin Frost", hex: "#F0F8FF" }, { ref: "718", nom: "Half Shanklin Frost", hex: "#F0F8FF" },
+            { ref: "719", nom: "Colour Wash Blue", hex: "#6495ED" }, { ref: "720", nom: "Durham Daylight Frost", hex: "#F0F8FF" },
+            { ref: "721", nom: "Berry Blue", hex: "#1E90FF" }, { ref: "722", nom: "Bray Blue", hex: "#4682B4" },
+            { ref: "723", nom: "Virgin Blue", hex: "#87CEEB" }, { ref: "724", nom: "Ocean Blue", hex: "#00BFFF" },
+            { ref: "725", nom: "Old Steel Blue", hex: "#4682B4" }, { ref: "728", nom: "Steel Green", hex: "#5F9EA0" },
+            { ref: "729", nom: "Scuba Blue", hex: "#00BFFF" }, { ref: "730", nom: "Liberty Green", hex: "#3CB371" },
+            { ref: "731", nom: "Dirty Ice", hex: "#AFEEEE" }, { ref: "733", nom: "Damp Squib", hex: "#7FFFD4" },
+            { ref: "735", nom: "Velvet Green", hex: "#228B22" }, { ref: "736", nom: "Twickenham Green", hex: "#32CD32" },
+            { ref: "738", nom: "Jas Green", hex: "#90EE90" }, { ref: "742", nom: "Bramble Green", hex: "#556B2F" },
+            { ref: "744", nom: "Dirty White", hex: "#F5F5DC" }, { ref: "746", nom: "Brown", hex: "#A52A2A" },
+            { ref: "747", nom: "Easy White", hex: "#F8F8FF" }, { ref: "748", nom: "Seedy Pink", hex: "#FFC0CB" },
+            { ref: "749", nom: "Hampshire Rose", hex: "#FF69B4" }, { ref: "750", nom: "Durham Frost", hex: "#FFFFFF" },
+            { ref: "763", nom: "Wheat", hex: "#F5DEB3" }, { ref: "764", nom: "Sun Colour Straw", hex: "#FFFACD" },
+            { ref: "765", nom: "Lee Yellow", hex: "#FFFF33" }, { ref: "767", nom: "Oklahoma Yellow", hex: "#FFD700" },
+            { ref: "768", nom: "Egg Yolk Yellow", hex: "#FFCC00" }, { ref: "770", nom: "Burnt Yellow", hex: "#FFA500" },
+            { ref: "773", nom: "Cardbox Amber", hex: "#FF8C00" }, { ref: "776", nom: "Nectarine", hex: "#FF8C00" },
+            { ref: "777", nom: "Rust", hex: "#B7410E" }, { ref: "778", nom: "Millennium Gold", hex: "#D4AF37" },
+            { ref: "779", nom: "Bastard Pink", hex: "#FFB6C1" }, { ref: "780", nom: "AS Golden Amber", hex: "#FFCC33" },
+            { ref: "781", nom: "Terry Red", hex: "#FF0000" }, { ref: "787", nom: "Marius Red", hex: "#FF4500" },
+            { ref: "789", nom: "Blood Red", hex: "#8B0000" }, { ref: "790", nom: "Moroccan Pink", hex: "#FF1493" },
+            { ref: "791", nom: "Moroccan Frost", hex: "#FFC0CB" }, { ref: "793", nom: "Vanity Fair", hex: "#FF00FF" },
+            { ref: "794", nom: "Magdalen Red", hex: "#DC143C" }, { ref: "795", nom: "Magical Magenta", hex: "#8B008B" },
+            { ref: "797", nom: "Deep Purple", hex: "#4B0082" }, { ref: "798", nom: "Chrysalis Pink", hex: "#FF69B4" }
+        ];
+
+        // --- ÉVÉNEMENTS PAR DÉFAUT SAISON 2026 / 2027 (SEPTEMBRE 2026 -> JUILLET 2027) ---
+        const defaultEvents = [
+            { id: "evt-1", date: "2027-01-12", title: "Le Loup Et Moi", type: "scolaire" },
+            { id: "evt-2", date: "2027-01-13", title: "Le Loup Et Moi", type: "scolaire" },
+            { id: "evt-3", date: "2027-01-16", title: "Ca Patine A Tokyo", type: "spectacle" },
+            { id: "evt-4", date: "2027-01-23", title: "La Claque", type: "spectacle" },
+            { id: "evt-5", date: "2027-02-02", title: "Installation Cornebidouille", type: "maintenance" },
+            { id: "evt-6", date: "2027-02-03", title: "Cornebidouille", type: "scolaire" },
+            { id: "evt-7", date: "2027-02-06", title: "Mathieu Madenian", type: "spectacle" },
+            { id: "evt-8", date: "2027-02-07", title: "Sellig", type: "spectacle" },
+            { id: "evt-9", date: "2027-02-08", title: "Paris Comedy Club", type: "spectacle" },
+            { id: "evt-10", date: "2027-02-13", title: "Debout Sur Le Zinc", type: "spectacle" },
+            { id: "evt-11", date: "2027-03-13", title: "Coeur De Scene", type: "location" },
+            { id: "evt-12", date: "2027-03-20", title: "Saint Patrick", type: "spectacle" },
+            { id: "evt-13", date: "2027-03-21", title: "Saint Patrick", type: "spectacle" },
+            { id: "evt-14", date: "2027-03-23", title: "RGR", type: "scolaire" },
+            { id: "evt-15", date: "2027-03-25", title: "Star Entertainment", type: "location" },
+            { id: "evt-16", date: "2027-03-27", title: "Tuti", type: "spectacle" },
+            { id: "evt-17", date: "2027-04-07", title: "College Victor Hugo", type: "location" },
+            { id: "evt-18", date: "2027-04-08", title: "College Victor Hugo", type: "location" },
+            { id: "evt-19", date: "2027-04-10", title: "Un Tour Du Monde Danse", type: "spectacle" },
+            { id: "evt-20", date: "2027-05-02", title: "Miss Chauny", type: "spectacle" },
+            { id: "evt-21", date: "2027-05-04", title: "Et La Tortue Dans Tout Ca", type: "scolaire" },
+            { id: "evt-22", date: "2027-05-05", title: "Et La Tortue Dans Tout Ca", type: "scolaire" },
+            { id: "evt-23", date: "2027-05-06", title: "Gay Lussac", type: "location" },
+            { id: "evt-24", date: "2027-05-09", title: "Gala de l'Harmonie", type: "spectacle" },
+            { id: "evt-25", date: "2027-05-11", title: "Le Roman de Renard", type: "scolaire" },
+            { id: "evt-26", date: "2027-05-12", title: "Le Roman de Renard", type: "scolaire" },
+            { id: "evt-27", date: "2027-05-19", title: "A La Ligne", type: "scolaire" },
+            { id: "evt-28", date: "2027-05-20", title: "Gay Lussac", type: "location" },
+            { id: "evt-29", date: "2027-05-21", title: "Gay Lussac", type: "location" },
+            { id: "evt-30", date: "2027-06-02", title: "Salle A Plat", type: "maintenance" },
+            { id: "evt-31", date: "2027-06-03", title: "Salle A Plat", type: "maintenance" },
+            { id: "evt-32", date: "2027-06-04", title: "Salle A Plat", type: "maintenance" },
+            { id: "evt-33", date: "2027-06-05", title: "Le Retour Du Cri Du Singe", type: "spectacle" },
+            { id: "evt-34", date: "2027-06-08", title: "Remise en Place De La Salle", type: "maintenance" },
+            { id: "evt-35", date: "2027-06-09", title: "Remise en Place De La Salle", type: "maintenance" },
+            { id: "evt-36", date: "2027-06-10", title: "Remise en Place De La Salle", type: "maintenance" },
+            { id: "evt-37", date: "2027-06-13", title: "Miss Aisne", type: "spectacle" },
+            { id: "evt-38", date: "2027-06-14", title: "Remise en Place De La Salle", type: "maintenance" },
+            { id: "evt-39", date: "2027-06-15", title: "Repetition Ecole de la Chaussee", type: "location" },
+            { id: "evt-40", date: "2027-06-16", title: "Ecole de la Chaussee", type: "location" },
+            { id: "evt-41", date: "2027-06-17", title: "Repetition A Corps Danse", type: "location" },
+            { id: "evt-42", date: "2027-06-18", title: "Ecole Jacques Cartier", type: "location" },
+            { id: "evt-43", date: "2027-06-19", title: "A Corps Danse", type: "spectacle" },
+            { id: "evt-44", date: "2027-06-20", title: "A Corps Danse", type: "spectacle" },
+            { id: "evt-45", date: "2027-06-21", title: "Fete de la musique", type: "spectacle" },
+            { id: "evt-46", date: "2027-06-26", title: "Remise de Prix Ecole de Musique", type: "location" },
+            { id: "evt-47", date: "2027-06-27", title: "Chorus", type: "location" }
+        ];
+
+        // --- ÉTAT GLOBAL DE L'APPLICATION ---
+        let currentUser = null;
+        let currentFilter = 'all';
+        // Structure stockState[ref] = { inStock: bool, pc1: number, pc2: number, rouleau: number, decoupe: number }
+        let stockState = {};
+        let eventsState = [];
+        let db = null;
+        let stockDocRef = null;
+        let planningDocRef = null;
+        let isFirebaseConnected = false;
+
+        // =========================================================================
+        // A. INITIALISATION STOCK & FIREBASE FIRESTORE
+        // =========================================================================
+        function buildDefaultStockState() {
+            const state = {};
+            database.forEach(gel => {
+                const isInitiallyInStock =
+                    initialStockRefs.includes(gel.ref) ||
+                    initialStockRefs.includes(parseInt(gel.ref, 10).toString());
+                state[gel.ref] = {
+                    inStock: isInitiallyInStock,
+                    pc1: isInitiallyInStock ? 1 : 0,
+                    pc2: 0,
+                    rouleau: 0,
+                    decoupe: 0
+                };
+            });
+            return state;
+        }
+
+        function normalizeStockItem(rawItem) {
+            if (!rawItem) {
+                return { inStock: false, pc1: 0, pc2: 0, rouleau: 0, decoupe: 0 };
+            }
+            // Rétrocompatibilité si ancien format { inStock, qty } existait dans Firestore
+            if (typeof rawItem.pc1 === "undefined" && typeof rawItem.pc2 === "undefined") {
+                const legacyQty = parseInt(rawItem.qty, 10) || 0;
+                return {
+                    inStock: Boolean(rawItem.inStock),
+                    pc1: rawItem.inStock ? (legacyQty > 0 ? legacyQty : 1) : 0,
+                    pc2: 0,
+                    rouleau: 0,
+                    decoupe: 0
+                };
+            }
+            const pc1 = Math.max(0, parseInt(rawItem.pc1, 10) || 0);
+            const pc2 = Math.max(0, parseInt(rawItem.pc2, 10) || 0);
+            const rouleau = Math.max(0, parseInt(rawItem.rouleau, 10) || 0);
+            const decoupe = Math.max(0, parseInt(rawItem.decoupe, 10) || 0);
+            return {
+                inStock: Boolean(rawItem.inStock),
+                pc1: pc1,
+                pc2: pc2,
+                rouleau: rouleau,
+                decoupe: decoupe
+            };
+        }
+
+        function loadLocalFallback() {
+            const savedStock = localStorage.getItem("chauny_gel_stock_v4") || localStorage.getItem("chauny_gel_stock_v3") || localStorage.getItem("chauny_gel_stock_v2");
+            if (savedStock) {
+                const parsed = JSON.parse(savedStock);
+                const normalized = {};
+                database.forEach(gel => {
+                    normalized[gel.ref] = normalizeStockItem(parsed[gel.ref]);
+                });
+                stockState = normalized;
+            } else {
+                stockState = buildDefaultStockState();
+            }
+
+            const savedEvents = localStorage.getItem("chauny_planning_events_26_27");
+            eventsState = savedEvents ? JSON.parse(savedEvents) : [...defaultEvents];
+        }
+
+        async function initFirebase() {
+            loadLocalFallback();
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                stockDocRef = doc(db, "regie_chauny", "stock_gelatines");
+                planningDocRef = doc(db, "regie_chauny", "planning_saison_26_27");
+
+                // 1. Écoute temps réel du stock
+                onSnapshot(stockDocRef, async (snapshot) => {
+                    isFirebaseConnected = true;
+                    updateDbStatusBadge(true, "Firebase Chauny (En ligne)");
+
+                    if (snapshot.exists() && snapshot.data().items) {
+                        const remoteItems = snapshot.data().items;
+                        const merged = {};
+                        database.forEach(gel => {
+                            merged[gel.ref] = remoteItems[gel.ref]
+                                ? normalizeStockItem(remoteItems[gel.ref])
+                                : { inStock: false, pc1: 0, pc2: 0, rouleau: 0, decoupe: 0 };
+                        });
+                        stockState = merged;
+                        localStorage.setItem("chauny_gel_stock_v4", JSON.stringify(stockState));
+                    } else {
+                        await setDoc(stockDocRef, {
+                            items: stockState,
+                            updatedAt: new Date().toISOString()
+                        });
+                    }
+                    renderGelatines();
+                }, (err) => {
+                    console.warn("Firestore stock fallback :", err);
+                    isFirebaseConnected = false;
+                    updateDbStatusBadge(false, "Mode Local (Règles Firestore à vérifier)");
+                });
+
+                // 2. Écoute temps réel du planning 2026/2027
+                onSnapshot(planningDocRef, async (snapshot) => {
+                    if (snapshot.exists() && Array.isArray(snapshot.data().events)) {
+                        eventsState = snapshot.data().events;
+                        localStorage.setItem("chauny_planning_events_26_27", JSON.stringify(eventsState));
+                    } else {
+                        await setDoc(planningDocRef, {
+                            events: eventsState,
+                            updatedAt: new Date().toISOString()
+                        });
+                    }
+                    generateSeason();
+                }, (err) => {
+                    console.warn("Firestore planning fallback :", err);
+                });
+
+            } catch (error) {
+                console.error("Erreur init Firebase :", error);
+                updateDbStatusBadge(false, "Mode Local");
+            }
+        }
+
+        function updateDbStatusBadge(online, text) {
+            const dot = document.getElementById("db-status-dot");
+            const label = document.getElementById("db-status-text");
+            if (online) {
+                dot.classList.remove("offline");
+            } else {
+                dot.classList.add("offline");
+            }
+            label.textContent = text;
+        }
+
+        async function persistStockToDatabase() {
+            localStorage.setItem("chauny_gel_stock_v4", JSON.stringify(stockState));
+            if (db && stockDocRef) {
+                try {
+                    await setDoc(stockDocRef, {
+                        items: stockState,
+                        updatedAt: new Date().toISOString(),
+                        updatedBy: "Administrateur"
+                    });
+                    showToast("✅ Stock enregistré sur Firebase !");
+                } catch (err) {
+                    console.error("Erreur écriture Firebase stock :", err);
+                    showToast("⚠️ Sauvegardé en local (vérifiez les règles Firestore).");
+                }
+            } else {
+                showToast("✅ Stock sauvegardé en local !");
+            }
+        }
+
+        async function persistPlanningToDatabase() {
+            localStorage.setItem("chauny_planning_events_26_27", JSON.stringify(eventsState));
+            if (db && planningDocRef) {
+                try {
+                    await setDoc(planningDocRef, {
+                        events: eventsState,
+                        updatedAt: new Date().toISOString(),
+                        updatedBy: "Administrateur"
+                    });
+                    showToast("✅ Planning 2026/2027 mis à jour sur Firebase !");
+                } catch (err) {
+                    console.error("Erreur écriture Firebase planning :", err);
+                    showToast("⚠️ Planning sauvegardé en local.");
+                }
+            } else {
+                showToast("✅ Planning sauvegardé en local !");
+            }
+        }
+
+        // =========================================================================
+        // B. SYSTÈME DE CONNEXION (ADMINCHAUNY / TECHNICIEN)
+        // =========================================================================
+        window.switchLoginTab = function(tab) {
+            const errBox = document.getElementById("login-error");
+            errBox.classList.add("hidden");
+
+            document.getElementById("tab-admin").classList.toggle("active", tab === "admin");
+            document.getElementById("tab-tech").classList.toggle("active", tab === "tech");
+
+            document.getElementById("form-admin-login").classList.toggle("hidden", tab !== "admin");
+            document.getElementById("form-tech-login").classList.toggle("hidden", tab !== "tech");
+        };
+
+        window.handleAdminLogin = function(e) {
+            e.preventDefault();
+            const user = document.getElementById("admin-username").value.trim();
+            const pass = document.getElementById("admin-password").value;
+            const errBox = document.getElementById("login-error");
+
+            if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
+                errBox.classList.add("hidden");
+                enterApp({ role: "admin", displayName: "Administrateur" });
+            } else {
+                errBox.textContent = "Identifiant ou mot de passe administrateur incorrect.";
+                errBox.classList.remove("hidden");
+            }
+        };
+
+        window.handleTechLogin = function(e) {
+            e.preventDefault();
+            const customName = document.getElementById("tech-name").value.trim() || "Technicien";
+            enterApp({ role: "tech", displayName: customName });
+        };
+
+        function enterApp(userObj) {
+            currentUser = userObj;
+            sessionStorage.setItem("chauny_session_user", JSON.stringify(userObj));
+
+            document.getElementById("login-screen").classList.add("hidden");
+            document.getElementById("app-wrapper").classList.remove("hidden");
+
+            const badge = document.getElementById("user-role-badge");
+            const adminElements = document.querySelectorAll(".admin-only");
+
+            if (currentUser.role === "admin") {
+                badge.textContent = "Profil : Administrateur";
+                badge.className = "user-badge admin";
+                adminElements.forEach(el => el.classList.remove("hidden"));
+            } else {
+                badge.textContent = `Profil : ${currentUser.displayName} (Lecture)`;
+                badge.className = "user-badge tech";
+                adminElements.forEach(el => el.classList.add("hidden"));
+            }
+
+            populateModalSelect();
+            renderGelatines();
+            generateSeason();
+        }
+
+        window.logout = function() {
+            currentUser = null;
+            sessionStorage.removeItem("chauny_session_user");
+            document.getElementById("admin-username").value = "";
+            document.getElementById("admin-password").value = "";
+            document.getElementById("app-wrapper").classList.add("hidden");
+            document.getElementById("login-screen").classList.remove("hidden");
+        };
+
+        // =========================================================================
+        // C. NAVIGATION ENTRE LES PAGES
+        // =========================================================================
+        window.navigateTo = function(viewName) {
+            ["dashboard", "stock", "planning"].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add("hidden");
+                document.getElementById(`nav-${v}`).classList.remove("active");
+            });
+
+            document.getElementById(`view-${viewName}`).classList.remove("hidden");
+            document.getElementById(`nav-${viewName}`).classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        // =========================================================================
+        // D. CATALOGUE & MENU ADMIN DES STOCKS (PC 1 kW / PC 2 kW / ROULEAU / DÉCOUPE)
+        // =========================================================================
+        window.setFilter = function(mode) {
+            currentFilter = mode;
+            document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(`btn-${mode}`).classList.add("active");
+            renderGelatines();
+        };
+
+        window.renderGelatines = function() {
+            const container = document.getElementById("gel-list");
+            const searchInput = document.getElementById("searchBox").value.toLowerCase().trim();
+            const countDisplay = document.getElementById("count-display");
+
+            if (!container) return;
+            container.innerHTML = "";
+            let count = 0;
+            const isAdmin = currentUser && currentUser.role === "admin";
+
+            database.forEach(gel => {
+                const item = stockState[gel.ref] || { inStock: false, pc1: 0, pc2: 0, rouleau: 0, decoupe: 0 };
+                const enStock = item.inStock;
+                const pc1Qty = item.pc1 || 0;
+                const pc2Qty = item.pc2 || 0;
+                const rouleauQty = item.rouleau || 0;
+                const decoupeQty = item.decoupe || 0;
+                const totalQty = pc1Qty + pc2Qty + rouleauQty + decoupeQty;
+
+                if (currentFilter === "stock" && !enStock) return;
+                if (currentFilter === "pc1" && (!enStock || pc1Qty <= 0)) return;
+                if (currentFilter === "pc2" && (!enStock || pc2Qty <= 0)) return;
+                if (currentFilter === "rouleau" && (!enStock || rouleauQty <= 0)) return;
+                if (currentFilter === "decoupe" && (!enStock || decoupeQty <= 0)) return;
+
+                const matchRef = gel.ref.toLowerCase().includes(searchInput);
+                const matchName = gel.nom.toLowerCase().includes(searchInput);
+                if (searchInput !== "" && !matchRef && !matchName) return;
+
+                count++;
+                const stockText = enStock ? "EN STOCK" : "MANQUANT";
+                const stockClass = enStock ? "in-stock" : "out-of-stock";
+                const borderClass = enStock ? "has-stock" : "";
+                const opacityStyle = enStock ? "opacity:1;" : "opacity:0.58; filter:grayscale(0.75);";
+                const adminClass = isAdmin ? "admin-clickable" : "";
+                const clickAttr = isAdmin ? `onclick="openAdminStockModal('${gel.ref}')"` : "";
+                const editHintHTML = isAdmin ? `<div class="edit-hint">✏️ Modifier les formats</div>` : "";
+
+                const pc1Class = (enStock && pc1Qty > 0) ? "has-qty" : "";
+                const pc2Class = (enStock && pc2Qty > 0) ? "has-qty" : "";
+                const rouleauClass = (enStock && rouleauQty > 0) ? "has-qty" : "";
+                const decoupeClass = (enStock && decoupeQty > 0) ? "has-qty" : "";
+
+                container.innerHTML += `
+                    <div class="gel-card ${borderClass} ${adminClass}" style="${opacityStyle}" ${clickAttr}>
+                        <div>
+                            <div class="color-swatch" style="background-color: ${gel.hex};"></div>
+                            <div class="gel-ref">LEE ${gel.ref}</div>
+                            <div class="gel-name">${gel.nom}</div>
+                            <div class="stock-status ${stockClass}">${stockText}</div>
+                        </div>
+                        <div>
+                            <div class="pc-formats-box">
+                                <div class="pc-badge pc1 ${pc1Class}">
+                                    <span class="pc-badge-label">PC 1 kW</span>
+                                    <span class="pc-badge-val">${enStock ? pc1Qty : 0}</span>
+                                </div>
+                                <div class="pc-badge pc2 ${pc2Class}">
+                                    <span class="pc-badge-label">PC 2 kW</span>
+                                    <span class="pc-badge-val">${enStock ? pc2Qty : 0}</span>
+                                </div>
+                                <div class="pc-badge rouleau ${rouleauClass}">
+                                    <span class="pc-badge-label">Rouleau</span>
+                                    <span class="pc-badge-val">${enStock ? rouleauQty : 0}</span>
+                                </div>
+                                <div class="pc-badge decoupe ${decoupeClass}">
+                                    <span class="pc-badge-label">Découpe</span>
+                                    <span class="pc-badge-val">${enStock ? decoupeQty : 0}</span>
+                                </div>
+                            </div>
+                            <div class="total-pill">Total : ${enStock ? totalQty : 0} unité(s)</div>
+                            ${editHintHTML}
+                        </div>
+                    </div>
+                `;
+            });
+
+            countDisplay.innerText = `${count} gélatine(s) affichée(s)`;
+        };
+
+        function populateModalSelect() {
+            const select = document.getElementById("modal-gel-select");
+            select.innerHTML = database.map(g =>
+                `<option value="${g.ref}">LEE ${g.ref} — ${g.nom}</option>`
+            ).join("");
+        }
+
+        window.openAdminStockModal = function(ref = "204") {
+            if (!currentUser || currentUser.role !== "admin") return;
+            const select = document.getElementById("modal-gel-select");
+            select.value = ref;
+            loadGelInModal(ref);
+            document.getElementById("admin-stock-modal").classList.remove("hidden");
+        };
+
+        window.loadGelInModal = function(ref) {
+            const gel = database.find(g => g.ref === ref);
+            const item = stockState[ref] || { inStock: false, pc1: 0, pc2: 0, rouleau: 0, decoupe: 0 };
+
+            document.getElementById("modal-swatch").style.backgroundColor = gel ? gel.hex : "#555";
+            document.getElementById("modal-gel-title").textContent = gel ? `LEE ${gel.ref} - ${gel.nom}` : ref;
+            document.getElementById("modal-gel-current-info").textContent =
+                item.inStock
+                    ? `En stock : ${item.pc1} PC 1kW • ${item.pc2} PC 2kW • ${item.rouleau} Rouleau(x) • ${item.decoupe} Découpe(s)`
+                    : "Actuellement marqué comme manquant";
+
+            document.getElementById("modal-stock-status").value = item.inStock ? "true" : "false";
+            document.getElementById("modal-qty-pc1").value = item.inStock ? item.pc1 : 0;
+            document.getElementById("modal-qty-pc2").value = item.inStock ? item.pc2 : 0;
+            document.getElementById("modal-qty-rouleau").value = item.inStock ? item.rouleau : 0;
+            document.getElementById("modal-qty-decoupe").value = item.inStock ? item.decoupe : 0;
+            updateModalTotalDisplay();
+        };
+
+        function updateModalTotalDisplay() {
+            const pc1 = Math.max(0, parseInt(document.getElementById("modal-qty-pc1").value, 10) || 0);
+            const pc2 = Math.max(0, parseInt(document.getElementById("modal-qty-pc2").value, 10) || 0);
+            const rouleau = Math.max(0, parseInt(document.getElementById("modal-qty-rouleau").value, 10) || 0);
+            const decoupe = Math.max(0, parseInt(document.getElementById("modal-qty-decoupe").value, 10) || 0);
+            document.getElementById("modal-total-display").textContent =
+                `${pc1} PC 1kW • ${pc2} PC 2kW • ${rouleau} Rouleau(x) • ${decoupe} Découpe(s)`;
+        }
+
+        window.adjustModalQty = function(format, delta) {
+            const inputIdMap = {
+                pc1: "modal-qty-pc1",
+                pc2: "modal-qty-pc2",
+                rouleau: "modal-qty-rouleau",
+                decoupe: "modal-qty-decoupe"
+            };
+            const input = document.getElementById(inputIdMap[format]);
+            const current = parseInt(input.value, 10) || 0;
+            const next = Math.max(0, current + delta);
+            input.value = next;
+
+            const pc1 = parseInt(document.getElementById("modal-qty-pc1").value, 10) || 0;
+            const pc2 = parseInt(document.getElementById("modal-qty-pc2").value, 10) || 0;
+            const rouleau = parseInt(document.getElementById("modal-qty-rouleau").value, 10) || 0;
+            const decoupe = parseInt(document.getElementById("modal-qty-decoupe").value, 10) || 0;
+            const statusSelect = document.getElementById("modal-stock-status");
+
+            statusSelect.value = (pc1 + pc2 + rouleau + decoupe > 0) ? "true" : "false";
+            updateModalTotalDisplay();
+        };
+
+        window.handleQtyInputChange = function() {
+            const pc1 = Math.max(0, parseInt(document.getElementById("modal-qty-pc1").value, 10) || 0);
+            const pc2 = Math.max(0, parseInt(document.getElementById("modal-qty-pc2").value, 10) || 0);
+            const rouleau = Math.max(0, parseInt(document.getElementById("modal-qty-rouleau").value, 10) || 0);
+            const decoupe = Math.max(0, parseInt(document.getElementById("modal-qty-decoupe").value, 10) || 0);
+            const statusSelect = document.getElementById("modal-stock-status");
+            statusSelect.value = (pc1 + pc2 + rouleau + decoupe > 0) ? "true" : "false";
+            updateModalTotalDisplay();
+        };
+
+        window.handleStatusSelectChange = function() {
+            const isAvailable = document.getElementById("modal-stock-status").value === "true";
+            const pc1Input = document.getElementById("modal-qty-pc1");
+            const pc2Input = document.getElementById("modal-qty-pc2");
+            const rouleauInput = document.getElementById("modal-qty-rouleau");
+            const decoupeInput = document.getElementById("modal-qty-decoupe");
+
+            if (!isAvailable) {
+                pc1Input.value = 0;
+                pc2Input.value = 0;
+                rouleauInput.value = 0;
+                decoupeInput.value = 0;
+            } else {
+                const sum = (parseInt(pc1Input.value, 10) || 0) +
+                            (parseInt(pc2Input.value, 10) || 0) +
+                            (parseInt(rouleauInput.value, 10) || 0) +
+                            (parseInt(decoupeInput.value, 10) || 0);
+                if (sum === 0) {
+                    pc1Input.value = 1;
+                }
+            }
+            updateModalTotalDisplay();
+        };
+
+        window.saveAdminStockChange = async function() {
+            if (!currentUser || currentUser.role !== "admin") return;
+            const ref = document.getElementById("modal-gel-select").value;
+            const inStock = document.getElementById("modal-stock-status").value === "true";
+            const pc1 = Math.max(0, parseInt(document.getElementById("modal-qty-pc1").value, 10) || 0);
+            const pc2 = Math.max(0, parseInt(document.getElementById("modal-qty-pc2").value, 10) || 0);
+            const rouleau = Math.max(0, parseInt(document.getElementById("modal-qty-rouleau").value, 10) || 0);
+            const decoupe = Math.max(0, parseInt(document.getElementById("modal-qty-decoupe").value, 10) || 0);
+            const hasAnyQty = (pc1 + pc2 + rouleau + decoupe) > 0;
+
+            stockState[ref] = {
+                inStock: inStock && hasAnyQty,
+                pc1: (inStock && hasAnyQty) ? pc1 : 0,
+                pc2: (inStock && hasAnyQty) ? pc2 : 0,
+                rouleau: (inStock && hasAnyQty) ? rouleau : 0,
+                decoupe: (inStock && hasAnyQty) ? decoupe : 0
+            };
+
+            closeModal("admin-stock-modal");
+            renderGelatines();
+            await persistStockToDatabase();
+        };
+
+        // =========================================================================
+        // E. PLANNING SAISON 2026 / 2027 (SEPTEMBRE 2026 -> JUILLET 2027)
+        // =========================================================================
+        function generateSeason() {
+            const container = document.getElementById("season-container");
+            if (!container) return;
+
+            const seasonStartYear = 2026; // Septembre 2026 -> Juillet 2027 (11 mois)
+            const monthNames = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+            const dayNames = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+            const today = new Date();
+            const isAdmin = currentUser && currentUser.role === "admin";
+
+            container.innerHTML = "";
+
+            for (let i = 0; i < 11; i++) {
+                const monthIndex = (8 + i) % 12;
+                const year = seasonStartYear + Math.floor((8 + i) / 12);
+
+                const monthDiv = document.createElement("div");
+                monthDiv.className = "month-container";
+
+                let htmlContent = `<h2 class="month-title">${monthNames[monthIndex]} ${year}</h2>`;
+                htmlContent += `<div class="calendar-grid">`;
+
+                dayNames.forEach(day => {
+                    htmlContent += `<div class="day-name">${day}</div>`;
+                });
+
+                const firstDay = new Date(year, monthIndex, 1).getDay();
+                const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+                const adjustedFirstDay = firstDay === 0 ? 6 : firstDay - 1;
+
+                for (let j = 0; j < adjustedFirstDay; j++) {
+                    htmlContent += `<div class="calendar-day empty"></div>`;
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateString = `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                    const isToday = (day === today.getDate() && monthIndex === today.getMonth() && year === today.getFullYear()) ? "today" : "";
+                    const dayEvents = eventsState.filter(e => e.date === dateString);
+
+                    let eventHTML = "";
+                    dayEvents.forEach(evt => {
+                        const evtType = evt.type.toLowerCase();
+                        const adminEvtClass = isAdmin ? "admin-evt" : "";
+                        const editClick = isAdmin ? `onclick="event.stopPropagation(); openEditPlanningModal('${evt.id}')"` : "";
+                        eventHTML += `<div class="event-chip type-${evtType} ${adminEvtClass}" title="${evt.title}" ${editClick}>${evt.title}</div>`;
+                    });
+
+                    const adminDayClass = isAdmin ? "admin-day" : "";
+                    const dayClick = isAdmin ? `onclick="openAdminPlanningModal('${dateString}')"` : "";
+                    const plusBadge = isAdmin ? `<span class="add-day-plus">+</span>` : "";
+
+                    htmlContent += `
+                        <div class="calendar-day ${isToday} ${adminDayClass}" ${dayClick}>
+                            <span class="day-number"><span>${day}</span>${plusBadge}</span>
+                            ${eventHTML}
+                        </div>
+                    `;
+                }
+
+                htmlContent += `</div>`;
+                monthDiv.innerHTML = htmlContent;
+                container.appendChild(monthDiv);
+            }
+        }
+
+        window.openAdminPlanningModal = function(defaultDate = "2026-09-01") {
+            if (!currentUser || currentUser.role !== "admin") return;
+
+            document.getElementById("planning-modal-heading").textContent = "🗓️ Ajouter un événement au planning";
+            document.getElementById("modal-event-id").value = "";
+            document.getElementById("modal-event-title").value = "";
+            document.getElementById("modal-event-date").value = defaultDate;
+            document.getElementById("modal-event-end-date").value = "";
+            document.getElementById("modal-event-type").value = "spectacle";
+
+            document.getElementById("end-date-group").classList.remove("hidden");
+            document.getElementById("btn-delete-event").classList.add("hidden");
+            document.getElementById("admin-planning-modal").classList.remove("hidden");
+        };
+
+        window.openEditPlanningModal = function(eventId) {
+            if (!currentUser || currentUser.role !== "admin") return;
+            const evt = eventsState.find(e => e.id === eventId);
+            if (!evt) return;
+
+            document.getElementById("planning-modal-heading").textContent = "✏️ Modifier l'événement";
+            document.getElementById("modal-event-id").value = evt.id;
+            document.getElementById("modal-event-title").value = evt.title;
+            document.getElementById("modal-event-date").value = evt.date;
+            document.getElementById("modal-event-end-date").value = "";
+            document.getElementById("modal-event-type").value = evt.type.toLowerCase();
+
+            document.getElementById("end-date-group").classList.add("hidden");
+            document.getElementById("btn-delete-event").classList.remove("hidden");
+            document.getElementById("admin-planning-modal").classList.remove("hidden");
+        };
+
+        window.savePlanningEvent = async function() {
+            if (!currentUser || currentUser.role !== "admin") return;
+
+            const editId = document.getElementById("modal-event-id").value;
+            const title = document.getElementById("modal-event-title").value.trim();
+            const startDateStr = document.getElementById("modal-event-date").value;
+            const endDateStr = document.getElementById("modal-event-end-date").value;
+            const type = document.getElementById("modal-event-type").value;
+
+            if (!title || !startDateStr) {
+                showToast("⚠️ Merci de renseigner un nom et une date.");
+                return;
+            }
+
+            if (editId) {
+                const idx = eventsState.findIndex(e => e.id === editId);
+                if (idx !== -1) {
+                    eventsState[idx] = { id: editId, date: startDateStr, title: title, type: type };
+                }
+            } else {
+                if (endDateStr && endDateStr > startDateStr) {
+                    let current = new Date(startDateStr + "T12:00:00");
+                    const end = new Date(endDateStr + "T12:00:00");
+                    let safetyCounter = 0;
+
+                    while (current <= end && safetyCounter < 60) {
+                        const yyyy = current.getFullYear();
+                        const mm = String(current.getMonth() + 1).padStart(2, "0");
+                        const dd = String(current.getDate()).padStart(2, "0");
+                        eventsState.push({
+                            id: `evt-${Date.now()}-${safetyCounter}`,
+                            date: `${yyyy}-${mm}-${dd}`,
+                            title: title,
+                            type: type
+                        });
+                        current.setDate(current.getDate() + 1);
+                        safetyCounter++;
+                    }
+                } else {
+                    eventsState.push({
+                        id: `evt-${Date.now()}`,
+                        date: startDateStr,
+                        title: title,
+                        type: type
+                    });
+                }
+            }
+
+            closeModal("admin-planning-modal");
+            generateSeason();
+            await persistPlanningToDatabase();
+        };
+
+        window.deletePlanningEvent = async function() {
+            if (!currentUser || currentUser.role !== "admin") return;
+            const editId = document.getElementById("modal-event-id").value;
+            if (!editId) return;
+
+            eventsState = eventsState.filter(e => e.id !== editId);
+            closeModal("admin-planning-modal");
+            generateSeason();
+            await persistPlanningToDatabase();
+        };
+
+        // =========================================================================
+        // F. UTILITAIRES MODALES & DÉMARRAGE
+        // =========================================================================
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).classList.add("hidden");
+        };
+
+        window.closeModalOnBackdrop = function(event, modalId) {
+            if (event.target.id === modalId) {
+                closeModal(modalId);
+            }
+        };
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.remove("hidden");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3500);
+        }
+
+        // Lancement au chargement de la page
+        initFirebase();
+
+        const savedSession = sessionStorage.getItem("chauny_session_user");
+        if (savedSession) {
+            enterApp(JSON.parse(savedSession));
+        }
+    </script>
+</body>
+</html>
