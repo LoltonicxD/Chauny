@@ -13,6 +13,7 @@ signals:
     void goPlanning();
     void openStockAdmin();
     void openAddEvent();
+    void importPdf();
 
 private:
     QList<QWidget*> m_adminCards;

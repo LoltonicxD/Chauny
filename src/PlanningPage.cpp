@@ -207,6 +207,14 @@ PlanningPage::PlanningPage(DataStore* store, QWidget* parent)
     });
     header->addWidget(m_jump);
 
+    m_importBtn = new QPushButton("📥 Importer un emploi du temps (PDF)");
+    m_importBtn->setToolTip("Choisir un PDF d'emploi du temps : les dates et les spectacles sont lus "
+                            "automatiquement puis ajoutés au calendrier après vérification.");
+    m_importBtn->setStyleSheet("QPushButton { background-color:#2980b9; border:none; color:white; font-weight:bold; }"
+                               "QPushButton:hover { background-color:#3498db; }");
+    connect(m_importBtn, &QPushButton::clicked, this, &PlanningPage::importPdfRequested);
+    header->addWidget(m_importBtn);
+
     m_addBtn = new QPushButton("➕ Ajouter un événement");
     m_addBtn->setObjectName("primary");
     connect(m_addBtn, &QPushButton::clicked, this, [this] {
@@ -217,7 +225,7 @@ PlanningPage::PlanningPage(DataStore* store, QWidget* parent)
     header->addWidget(m_addBtn);
     layout->addLayout(header);
 
-    m_hint = new QLabel("💡 Astuce Admin : cliquez sur un jour pour ajouter un événement, ou sur un événement pour le modifier, "
+    m_hint = new QLabel("💡 Astuce Admin : « Importer un emploi du temps (PDF) » lit un planning PDF et remplit le calendrier tout seul. Cliquez sur un jour pour ajouter un événement, ou sur un événement pour le modifier, "
                         "le supprimer ou y joindre des PDF. Vous pouvez aussi glisser un PDF depuis l'Explorateur sur un jour "
                         "(nouvel événement) ou directement sur un événement existant.");
     m_hint->setWordWrap(true);
@@ -242,6 +250,7 @@ void PlanningPage::setAdmin(bool admin)
 {
     m_admin = admin;
     m_addBtn->setVisible(admin);
+    m_importBtn->setVisible(admin);
     m_hint->setVisible(admin);
     rebuild();
 }

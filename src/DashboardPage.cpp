@@ -92,7 +92,11 @@ DashboardPage::DashboardPage(QWidget* parent)
     grid->addWidget(planning, 0, 2);
     grid->addWidget(stockAdmin, 1, 0);
     grid->addWidget(addEvt, 1, 1);
-    m_adminCards = {stockAdmin, addEvt};
+    auto* importCard = new Card("📥", "Importer un planning PDF (Admin)",
+                                "Choisissez un emploi du temps en PDF : les dates et les spectacles sont lus et ajoutés au calendrier automatiquement.",
+                                true, [this] { emit importPdf(); });
+    grid->addWidget(importCard, 1, 2);
+    m_adminCards = {stockAdmin, addEvt, importCard};
     layout->addLayout(grid);
     layout->addStretch();
 }

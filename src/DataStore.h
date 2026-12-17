@@ -31,6 +31,8 @@ public:
     const PlanningEvent* findEvent(const QString& id) const;
     // Crée un événement (ou un par jour si endDate > startDate). Retourne les ids créés.
     QStringList addEvents(const QString& title, const QString& startDate, const QString& endDate, const QString& type);
+    // Ajoute plusieurs événements d'un coup (import PDF) : une seule synchro Firebase. Retourne les ids.
+    QStringList importEvents(const QList<PlanningEvent>& evts);
     void updateEvent(const PlanningEvent& evt);
     void deleteEvent(const QString& id);
 

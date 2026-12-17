@@ -235,6 +235,23 @@ QStringList DataStore::addEvents(const QString& title, const QString& startDate,
     return ids;
 }
 
+QStringList DataStore::importEvents(const QList<PlanningEvent>& evts)
+{
+    QStringList ids;
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    int n = 0;
+    for (PlanningEvent e : evts) {
+        e.id = QString("evt-pdf-%1-%2").arg(now).arg(n++);
+        m_events.append(e);
+        ids << e.id;
+    }
+    if (ids.isEmpty()) return ids;
+    saveEventsLocal();
+    emit eventsChanged();
+    pushEvents();
+    return ids;
+}
+
 void DataStore::updateEvent(const PlanningEvent& evt)
 {
     for (PlanningEvent& e : m_events) {

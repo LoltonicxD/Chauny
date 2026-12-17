@@ -24,6 +24,7 @@ public slots:
 signals:
     void newEventRequested(const QString& date, const QStringList& pdfs);
     void eventOpened(const QString& eventId);
+    void importPdfRequested();
 
 protected:
     void resizeEvent(QResizeEvent* e) override;
@@ -36,6 +37,7 @@ private:
     QWidget* m_content;
     QGridLayout* m_grid;
     QPushButton* m_addBtn;
+    QPushButton* m_importBtn;
     QLabel* m_hint;
     QComboBox* m_jump;
     QList<QWidget*> m_months;

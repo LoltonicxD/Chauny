@@ -2,11 +2,18 @@
 #include "DashboardPage.h"
 #include "DataStore.h"
 #include "EventDialog.h"
+#include "ImportDialog.h"
+#include "PdfImport.h"
+#include "ScheduleParser.h"
 #include "PlanningPage.h"
 #include "StockDialog.h"
 #include "StockPage.h"
 
+#include <QApplication>
 #include <QButtonGroup>
+#include <QFileDialog>
+#include <QMessageBox>
+#include <QStandardPaths>
 #include <QDate>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -96,6 +103,8 @@ MainWindow::MainWindow(DataStore* store, QWidget* parent)
     connect(m_stock, &StockPage::openStockAdmin, this, [this] { openStockDialog(); });
     connect(m_planning, &PlanningPage::newEventRequested, this, &MainWindow::openNewEvent);
     connect(m_planning, &PlanningPage::eventOpened, this, &MainWindow::openEvent);
+    connect(m_planning, &PlanningPage::importPdfRequested, this, &MainWindow::importPdf);
+    connect(m_dashboard, &DashboardPage::importPdf, this, [this] { navigate(2); importPdf(); });
 
     auto applyStatus = [this](bool online, const QString& text) {
         m_statusDot->setStyleSheet(QString("color:%1; font-size:12pt;").arg(online ? "#27ae60" : "#c0392b"));
@@ -150,4 +159,31 @@ void MainWindow::openEvent(const QString& id)
 {
     EventDialog dlg(m_store, id, !m_session.isAdmin(), this);
     dlg.exec();
+}
+
+void MainWindow::importPdf()
+{
+    if (!m_session.isAdmin()) return;
+    if (!PdfImport::available()) {
+        QMessageBox::warning(this, "Import PDF", "Cette version a été compilée sans le module Qt PDF : la lecture des PDF est indisponible.");
+        return;
+    }
+    const QString path = QFileDialog::getOpenFileName(this, "Choisir l'emploi du temps (PDF)",
+                                                      QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation),
+                                                      "Documents PDF (*.pdf *.PDF)");
+    if (path.isEmpty()) return;
+
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+    QString error;
+    const QString text = PdfImport::extractText(path, &error);
+    const QList<ParsedEvent> events = ScheduleParser::parse(text);
+    QApplication::restoreOverrideCursor();
+
+    if (text.trimmed().isEmpty()) {
+        QMessageBox::warning(this, "Import PDF", "⚠️ " + error);
+        return;
+    }
+    ImportDialog dlg(m_store, path, events, text, this);
+    if (dlg.exec() == QDialog::Accepted && dlg.importedCount() > 0)
+        statusBar()->showMessage(QString("📥 %1 événement(s) ajouté(s) au calendrier depuis le PDF").arg(dlg.importedCount()), 6000);
 }

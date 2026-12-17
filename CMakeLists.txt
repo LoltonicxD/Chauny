@@ -23,6 +23,9 @@ qt_add_executable(ChaunyRegie
     src/PlanningPage.h src/PlanningPage.cpp
     src/EventDialog.h src/EventDialog.cpp
     src/PdfViewer.h src/PdfViewer.cpp
+    src/PdfImport.h src/PdfImport.cpp
+    src/ScheduleParser.h src/ScheduleParser.cpp
+    src/ImportDialog.h src/ImportDialog.cpp
 )
 
 target_link_libraries(ChaunyRegie PRIVATE Qt6::Widgets Qt6::Network)

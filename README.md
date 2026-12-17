@@ -12,7 +12,15 @@ Elle reprend toutes les fonctions de la version web et se synchronise avec **le 
   modification des quantités par format (admin).
 - **Planning saison 2026 / 2027** (septembre 2026 → juillet 2027) : ajout d'événements sur un ou plusieurs jours,
   modification, suppression, 5 catégories (Spectacle, Scolaire, Résidence, Location, Maintenance).
-- **PDF dans l'emploi du temps** (nouveau) :
+- **Importer un emploi du temps PDF** (nouveau) : bouton **« 📥 Importer un emploi du temps (PDF) »**
+  dans le Planning (ou carte du tableau de bord). L'application lit le PDF, repère les dates et les noms
+  des spectacles, devine la catégorie (scolaire, location, maintenance…), puis affiche un **aperçu** où l'on
+  peut corriger, décocher ou ajouter des lignes avant de cliquer sur **« Importer dans le calendrier »**.
+  Les événements déjà présents sont repérés et décochés. Le PDF peut aussi être joint à chaque événement importé.
+  Formats reconnus : `12/01/2027`, `12/01`, `mardi 12 janvier 2027`, `12 janv.`, `du 2 au 4 juin`, `02/06 - 04/06`,
+  tableaux (date | spectacle | catégorie | horaire), mois en titre (« JANVIER 2027 ») suivis de « 12 Titre ».
+  Le PDF doit contenir du texte : un scan (image) ne peut pas être lu.
+- **PDF joints aux événements** :
   - dans la fiche d'un événement, bouton **« Ajouter un PDF… »** (fiche technique, plan de feux, contrat…) ;
   - **glisser-déposer** un PDF depuis l'Explorateur Windows sur un **jour** (crée un événement avec ce PDF,
     nommé d'après le fichier) ou directement sur un **événement** existant (le PDF y est joint) ;
@@ -59,4 +67,7 @@ Sans le module Qt PDF, l'application compile quand même : les PDF s'ouvrent alo
 | `src/PlanningPage.*` | Calendrier de la saison, glisser-déposer de PDF |
 | `src/EventDialog.*` | Fiche événement et PDF joints |
 | `src/PdfViewer.*` | Visionneuse PDF |
+| `src/PdfImport.*` | Extraction du texte d'un PDF (lignes et colonnes reconstituées) |
+| `src/ScheduleParser.*` | Lecture des dates / titres / catégories dans le texte d'un emploi du temps |
+| `src/ImportDialog.*` | Aperçu et validation avant import dans le calendrier |
 | `web/index.html` | Version web d'origine |

@@ -24,6 +24,7 @@ private:
     void openStockDialog(const QString& ref = {});
     void openNewEvent(const QString& date, const QStringList& pdfs);
     void openEvent(const QString& id);
+    void importPdf();
 
     DataStore* m_store;
     UserSession m_session;
